@@ -1,0 +1,386 @@
+.tree-section {
+    background-color: #ffffff; /* Pure white background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.tree-container {
+    position: relative;
+    width: 500px;
+    height: 1000px; /* Increased height to accommodate larger gaps */
+}
+
+.tree-title {
+    position: relative;
+    text-align: center;
+    margin: 0 auto;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    font-weight: 700;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tree-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%; /* Starts directly below the title */
+    transform: translateX(-50%);
+    width: 3px;
+    height: 880px; /* Increased height to match the larger gaps */
+    background: linear-gradient(45deg, #3498db, #2ecc71, #3498db);
+    background-size: 200% 200%;
+    animation: none; /* Remove auto animation */
+    z-index: 1;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+}
+
+.horizontal-branch {
+    position: absolute;
+    right: 50%; /* Changed from left:50% to right:50% */
+    height: 3px;
+    background: linear-gradient(45deg, #3498db, #2ecc71, #3498db);
+    background-size: 200% 200%;
+    width: 250px; /* Standardize all branch lengths */
+    transform-origin: right; /* Changed origin so branch grows leftward */
+    animation: none; /* Remove auto animation */
+    opacity: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.horizontal-a { top: 130px; animation-delay: 1.5s; } /* Moved up */
+.horizontal-b { top: 310px; animation-delay: 2s; } /* Moved up */
+.horizontal-c { top: 490px; animation-delay: 2.5s; } /* Moved up */
+.horizontal-d { top: 670px; animation-delay: 3s; } /* Moved up */
+.horizontal-e { 
+    top: 850px; /* Moved up */
+    animation-delay: 3.5s;
+    width: 250px; /* Make sure branch is long enough */
+}
+
+.node {
+    position: absolute;
+    width: 250px; /* Increased width */
+    height: auto; /* Allow height to adjust based on content */
+    background: linear-gradient(45deg, #3498db, #2ecc71);
+    border-radius: 12px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    text-align: center;
+    padding: 20px; /* Increased padding */
+    opacity: 0;
+    transform: translateX(20px); /* Start offset for animation from the right */
+    animation: none; /* Remove auto animation */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.node:hover {
+    transform: translateX(10px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.node-a { top: 110px; right: calc(50% + 250px + 10px); animation-delay: 1.5s; } /* Moved up */
+.node-b { top: 290px; right: calc(50% + 250px + 10px); animation-delay: 2s; } /* Moved up */
+.node-c { top: 470px; right: calc(50% + 250px + 10px); animation-delay: 2.5s; } /* Moved up */
+.node-d { top: 650px; right: calc(50% + 250px + 10px); animation-delay: 3s; } /* Moved up */
+.node-e { 
+    top: 830px; /* Moved up */
+    left: calc(50% + 250px + 10px); /* Adjust left position to match branch length */
+    right: auto; 
+    animation-delay: 3.5s;
+}
+
+/* Add visible classes for scroll animation */
+.tree-title.visible::after {
+    animation: growVertical 1.5s ease-in-out forwards, colorShift 5s infinite;
+    opacity: 1;
+}
+
+.horizontal-branch.visible {
+    animation: growHorizontal 1s ease-in-out forwards, colorShift 5s infinite;
+}
+
+.node.visible {
+    animation: fadeInNode 0.5s ease-in-out forwards, colorShiftNode 5s infinite;
+}
+
+@keyframes growVertical {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+}
+
+@keyframes growHorizontal {
+    0% { transform: scaleX(0); opacity: 0; }
+    100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes fadeInNode {
+    0% { opacity: 0; transform: translateX(20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes colorShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes colorShiftNode {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Right tree nodes - all nodes should use right positioning */
+.node-a, .node-b, .node-c, .node-d, .node-e {
+    left: auto;
+    right: calc(50% + 250px + 10px);
+}
+
+/* Left side tree section (second section) */
+.tree-section.left-tree .horizontal-branch {
+    left: 50%;
+    right: auto;
+    transform-origin: left;
+    width: 250px; /* Ensure same width for left branches */
+}
+
+.tree-section.left-tree .node {
+    transform: translateX(-20px);
+    left: calc(50% + 250px + 10px); /* Match branch length */
+    right: auto;
+}
+
+.tree-section.left-tree .node-e {
+    left: calc(50% + 250px + 10px); /* Ensure "Client-Centric" node is properly aligned */
+}
+
+.tree-section.left-tree .node:hover {
+    transform: translateX(-10px) scale(1.05);
+}
+
+.tree-section.left-tree .node.visible {
+    animation: fadeInNodeLeft 0.5s ease-in-out forwards, colorShiftNode 5s infinite;
+}
+
+/* Remove any individual node positioning that might conflict */
+.tree-section.left-tree .node-e,
+.node-e {
+    top: 830px; /* Moved up */
+}
+
+.tree-section.left-tree .horizontal-a { top: 130px; } /* Moved up */
+.tree-section.left-tree .horizontal-b { top: 310px; } /* Moved up */
+.tree-section.left-tree .horizontal-c { top: 490px; } /* Moved up */
+.tree-section.left-tree .horizontal-d { top: 670px; } /* Moved up */
+.tree-section.left-tree .horizontal-e { top: 850px; } /* Moved up */
+
+.tree-section.left-tree .node-a { top: 110px; } /* Moved up */
+.tree-section.left-tree .node-b { top: 290px; } /* Moved up */
+.tree-section.left-tree .node-c { top: 470px; } /* Moved up */
+.tree-section.left-tree .node-d { top: 650px; } /* Moved up */
+.tree-section.left-tree .node-e { top: 830px; } /* Moved up */
+
+@keyframes fadeInNodeLeft {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Adjust right tree positioning - shift right */
+.tree-section.right-tree .tree-title::after {
+    left: 75%; /* Move vertical line to right quarter */
+}
+
+.tree-section.right-tree .horizontal-branch {
+    right: 25%; /* Adjust branches to start from new vertical line */
+}
+
+/* Adjust left tree positioning - shift left */
+.tree-section.left-tree .tree-title::after {
+    left: 25%; /* Move vertical line to left quarter */
+}
+
+.tree-section.left-tree .horizontal-branch {
+    left: 25%; /* Adjust branches to start from new vertical line */
+}
+
+/* Adjust node positions to be closer to branches */
+.node-a, .node-b, .node-c, .node-d, .node-e {
+    right: calc(25% + 20px); /* Aligned with the right-side branches */
+}
+
+.tree-section.left-tree .node {
+    left: calc(25% + 20px); /* Aligned with the left-side branches */
+    right: auto;
+}
+
+/* Adjust media queries for better responsiveness */
+@media (max-width: 1024px) {
+    .tree-section {
+        background-color: #ffffff; /* Pure white background */
+        padding: 30px 0;
+        min-height: 1200px;
+        overflow-x: hidden;
+    }
+
+    .tree-container {
+        transform: none; /* Remove scaling */
+        width: 100%;
+        margin: 0 auto;
+        min-height: 1000px;
+    }
+
+    .node {
+        width: 200px;
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+
+    /* Adjust positions to prevent cutoff */
+    .node-a, .node-b, .node-c, .node-d, .node-e {
+        right: calc(20% + 20px);
+    }
+
+    .tree-section.left-tree .node {
+        left: calc(20% + 20px);
+        right: auto;
+    }
+
+    /* Right tree adjustments */
+    .tree-section.right-tree .tree-title::after {
+        left: 80%;
+    }
+
+    .tree-section.right-tree .horizontal-branch {
+        right: 20%;
+        width: 200px;
+    }
+
+    /* Left tree adjustments */
+    .tree-section.left-tree .tree-title::after {
+        left: 20%;
+    }
+
+    .tree-section.left-tree .horizontal-branch {
+        left: 20%;
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tree-section {
+        background-color: #ffffff; /* Pure white background */
+        padding: 20px 0;
+        min-height: 1100px;
+    }
+
+    .tree-container {
+        transform: scale(0.8);
+        padding: 0;
+    }
+
+    .horizontal-branch {
+        width: 180px;
+    }
+
+    .node {
+        width: 180px;
+        font-size: 0.85rem;
+    }
+
+    /* Adjust positions for mobile */
+    .node-a, .node-b, .node-c, .node-d, .node-e {
+        right: calc(15% + 20px);
+    }
+
+    .tree-section.left-tree .node {
+        left: calc(15% + 20px);
+        right: auto;
+    }
+
+    /* Further adjust positions for tablets */
+    .tree-section.right-tree .tree-title::after {
+        left: 85%;
+    }
+
+    .tree-section.right-tree .horizontal-branch {
+        right: 15%;
+        width: 150px;
+    }
+
+    .tree-section.left-tree .tree-title::after {
+        left: 15%;
+    }
+
+    .tree-section.left-tree .horizontal-branch {
+        left: 15%;
+        width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tree-section {
+        background-color: #ffffff; /* Pure white background */
+        padding: 20px 0;
+        min-height: 1000px;
+        overflow-x: hidden;
+    }
+
+    .tree-container {
+        transform: scale(0.7);
+        transform-origin: center top;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .tree-title {
+        font-size: 1.6rem;
+    }
+
+    /* Keep the tree structure visible */
+    .tree-title::after,
+    .horizontal-branch {
+        display: block;
+    }
+
+    .node {
+        width: 160px; /* Smaller nodes */
+        font-size: 0.8rem;
+        padding: 12px;
+    }
+
+    /* Adjust positions for mobile */
+    .node-a, .node-b, .node-c, .node-d, .node-e {
+        right: calc(15% + 15px);
+    }
+
+    .tree-section.left-tree .node {
+        left: calc(15% + 15px);
+        right: auto;
+    }
+
+    /* Remove the numbering and card style */
+    .node::before {
+        display: none;
+    }
+}
+
+/* Add smooth transitions */
+.node {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Ensure container stays centered */
+.tree-section {
+    overflow: hidden;
+    position: relative;
+}

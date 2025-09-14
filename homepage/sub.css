@@ -1,0 +1,111 @@
+.subscription-section {
+    width: 100%;
+    padding: 60px 0;
+    background: linear-gradient(135deg, #b3e5fc, #e1f5fe);
+    position: relative;
+    display: block;
+    min-height: 400px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.subscription-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 400px;
+    max-width: 90%;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-in-out;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.subscription-container h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+.subscription-container p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.subscription-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.subscription-container input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+.subscription-container button {
+    width: 100%;
+    padding: 14px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscription-container button:hover {
+    background: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+}
+
+.subscription-container button:active {
+    transform: translateY(0);
+}
+
+#message {
+    color: #28a745;
+    font-size: 16px;
+    margin-top: 15px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body {
+    overflow: visible !important;
+    height: auto !important;
+    display: block !important;
+}
+
+section {
+    position: relative;
+    display: block;
+    width: 100%;
+}

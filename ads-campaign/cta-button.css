@@ -1,0 +1,25 @@
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: #FFBE0B;
+  color: #0A2463;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #FFBE0B;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 16px rgba(255, 190, 11, 0.25);
+  cursor: pointer;
+}
+.cta-button:hover {
+  background: #0A2463;
+  color: #FFBE0B;
+  border-color: #FFBE0B;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(255, 190, 11, 0.4);
+}
